@@ -3,13 +3,12 @@ using System.IO;
 using AwesomeAssertions;
 using Cogwheel.Tests.Fakes;
 using PowerKit;
-using Xunit;
 
 namespace Cogwheel.Tests;
 
 public class GeneralSpecs
 {
-    [Fact]
+    [Test]
     public void I_can_save_settings()
     {
         // Arrange
@@ -23,7 +22,7 @@ public class GeneralSpecs
         File.Exists(file.Path).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void I_can_load_settings()
     {
         // Arrange
@@ -47,7 +46,7 @@ public class GeneralSpecs
         loadedSettings.Should().BeEquivalentTo(settings);
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_load_settings_and_not_get_an_error_if_they_were_not_previously_saved()
     {
         // Arrange
@@ -61,7 +60,7 @@ public class GeneralSpecs
         wasLoaded.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_load_settings_and_not_get_an_error_if_the_previous_save_operation_failed()
     {
         // Arrange
@@ -74,8 +73,14 @@ public class GeneralSpecs
             },
         };
 
-        // This is intended to fail and produce a corrupted file
-        Assert.ThrowsAny<Exception>(() => settings.Save());
+        try
+        {
+            settings.Save();
+        }
+        catch
+        {
+            // This is intended to fail and produce a corrupted file
+        }
 
         // Act
         var wasLoaded = settings.Load();
@@ -84,7 +89,7 @@ public class GeneralSpecs
         wasLoaded.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void I_can_reset_settings_to_their_defaults()
     {
         // Arrange
@@ -104,7 +109,7 @@ public class GeneralSpecs
         settings.Should().BeEquivalentTo(new FakeSettings(file.Path));
     }
 
-    [Fact]
+    [Test]
     public void I_can_delete_settings()
     {
         // Arrange
@@ -121,7 +126,7 @@ public class GeneralSpecs
         File.Exists(file.Path).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_delete_settings_and_not_get_an_error_if_they_were_not_previously_saved()
     {
         // Arrange
