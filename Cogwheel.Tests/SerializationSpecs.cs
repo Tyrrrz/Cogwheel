@@ -2,13 +2,12 @@ using System;
 using AwesomeAssertions;
 using Cogwheel.Tests.Fakes;
 using PowerKit;
-using Xunit;
 
 namespace Cogwheel.Tests;
 
 public class SerializationSpecs
 {
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_nullable_value_type()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class SerializationSpecs
         loadedSettings.NullableIntProperty.Should().Be(settings.NullableIntProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_nullable_value_type_and_get_null_if_it_is_unset()
     {
         // Arrange
@@ -42,7 +41,7 @@ public class SerializationSpecs
         loadedSettings.NullableIntProperty.Should().Be(settings.NullableIntProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_DateTimeOffset_type()
     {
         // Arrange
@@ -70,7 +69,7 @@ public class SerializationSpecs
         loadedSettings.DateTimeOffsetProperty.Should().Be(settings.DateTimeOffsetProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_TimeSpan_type()
     {
         // Arrange
@@ -90,7 +89,7 @@ public class SerializationSpecs
         loadedSettings.TimeSpanProperty.Should().Be(settings.TimeSpanProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_TimeOnly_type()
     {
         // Arrange
@@ -110,7 +109,7 @@ public class SerializationSpecs
         loadedSettings.TimeOnlyProperty.Should().Be(settings.TimeOnlyProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_DateOnly_type()
     {
         // Arrange
@@ -130,7 +129,7 @@ public class SerializationSpecs
         loadedSettings.DateOnlyProperty.Should().Be(settings.DateOnlyProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_custom_enum_type()
     {
         // Arrange
@@ -150,7 +149,7 @@ public class SerializationSpecs
         loadedSettings.CustomEnumProperty.Should().Be(settings.CustomEnumProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_custom_enum_type_and_change_member_order_without_breaking_serialization()
     {
         // Arrange
@@ -173,7 +172,7 @@ public class SerializationSpecs
             .Be(settings.CustomEnumProperty.ToString());
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_custom_class_type()
     {
         // Arrange
@@ -197,7 +196,7 @@ public class SerializationSpecs
         loadedSettings.CustomClassProperty.Should().BeEquivalentTo(settings.CustomClassProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_custom_immutable_class_type()
     {
         // Arrange
@@ -222,7 +221,7 @@ public class SerializationSpecs
             .Be(settings.CustomClassProperty.StringProperty);
     }
 
-    [Fact(Skip = "STJ does not support default parameterized constructors in structs")]
+    [Test, Skip("STJ does not support default parameterized constructors in structs")]
     public void I_can_define_a_setting_of_a_custom_immutable_struct_type()
     {
         // Arrange
@@ -251,7 +250,7 @@ public class SerializationSpecs
             .Be(settings.CustomStructProperty?.StringProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_custom_record_type()
     {
         // Arrange
@@ -276,7 +275,7 @@ public class SerializationSpecs
             .Be(settings.CustomRecordProperty.StringProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_of_a_custom_struct_record_type()
     {
         // Arrange
@@ -301,7 +300,7 @@ public class SerializationSpecs
             .Be(settings.CustomRecordProperty.StringProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_that_gets_serialized_using_a_custom_name()
     {
         // Arrange
@@ -318,7 +317,7 @@ public class SerializationSpecs
         loadedSettings.IntProperty.Should().Be(settings.IntProperty);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_that_gets_serialized_using_a_custom_converter()
     {
         // Arrange
@@ -342,7 +341,7 @@ public class SerializationSpecs
             .Be(settings.CustomConverterProperty.Value);
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_a_setting_that_does_not_get_serialized()
     {
         // Arrange
@@ -364,7 +363,7 @@ public class SerializationSpecs
         loadedSettings.IgnoredProperty.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void I_can_define_settings_which_are_serialized_via_reflection()
     {
         // Arrange

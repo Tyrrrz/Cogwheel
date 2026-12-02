@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization;
-
 namespace Cogwheel.Tests.Fakes;
 
 internal class FakeSettingsReflection(string filePath) : SettingsBase(filePath)
